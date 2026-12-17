@@ -10,6 +10,7 @@ ANIMATRIX 2.0 is a full-stack anime discovery, scene identification, personal tr
 
 ANIMATRIX brings anime exploration, frame-level scene search, character lookup, personal watchlists, community discussions, and AI-assisted Q&A into one eight-page Neo Pop web application. All third-party API integrations and user data stay behind the Flask backend so secrets are never exposed to the browser.
 
+https://animatrix-z7b8.onrender.com
 ---
 
 ## Implemented Features
