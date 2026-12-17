@@ -20,6 +20,7 @@ from backend.services import AniListNotFoundError  # noqa: E402
 def _make_test_config(db_path: Path, *, write_rate_limit: int = 50) -> type[Config]:
     class CommunityTestConfig(Config):
         TESTING = True
+        DATABASE_URL = None
         DATABASE_PATH = str(db_path)
         SECRET_KEY = "community-test-secret-key-0123456789abcdef"
         SESSION_COOKIE_SECURE = False

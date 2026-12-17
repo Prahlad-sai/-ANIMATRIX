@@ -28,10 +28,10 @@ auth_bp = Blueprint("auth", __name__, url_prefix="/api/auth")
 
 
 def init_auth_services(app: Flask) -> None:
-    """Initialize app-scoped SQLite manager, AuthService, and auth rate limiter."""
+    """Initialize app-scoped database manager, AuthService, and auth rate limiter."""
     db_manager = app.extensions.get("db_manager")
     if not isinstance(db_manager, DatabaseManager):
-        db_manager = DatabaseManager(app.config["DATABASE_PATH"])
+        db_manager = DatabaseManager.from_config(app.config)
         app.extensions["db_manager"] = db_manager
 
     if not isinstance(app.extensions.get("auth_service"), AuthService):

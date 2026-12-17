@@ -7,7 +7,11 @@ import sqlite3
 from typing import Any
 
 try:
-    from backend.database import DatabaseManager
+    from backend.database import (
+        DatabaseManager,
+        get_integrity_error_types,
+        is_unique_violation,
+    )
     from backend.services.anilist_client import (
         AniListClient,
         AniListError,
@@ -16,7 +20,11 @@ try:
         AniListValidationError,
     )
 except ImportError:
-    from database import DatabaseManager
+    from database import (
+        DatabaseManager,
+        get_integrity_error_types,
+        is_unique_violation,
+    )
     from services.anilist_client import (
         AniListClient,
         AniListError,
@@ -581,7 +589,7 @@ class CommunityService:
 
         with self.db.transaction() as conn:
             self._ensure_user_exists(conn, clean_author_id)
-            cursor = conn.execute(
+            inserted = conn.execute(
                 """
                 INSERT INTO posts (
                     author_id,
@@ -593,7 +601,8 @@ class CommunityService:
                     body,
                     spoiler
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                RETURNING id;
                 """,
                 (
                     clean_author_id,
@@ -605,8 +614,10 @@ class CommunityService:
                     clean_body,
                     1 if clean_spoiler else 0,
                 ),
-            )
-            post_id = cursor.lastrowid
+            ).fetchone()
+            if inserted is None:
+                raise CommunityError("Created post could not be retrieved.", status_code=500)
+            post_id = inserted["id"]
             row = self._load_post_row(conn, post_id)
             if row is None:
                 raise CommunityError("Created post could not be retrieved.", status_code=500)
@@ -660,9 +671,9 @@ class CommunityService:
 
         where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
         order_sql = (
-            "(reaction_cnt + comment_cnt) DESC, p.created_at DESC, p.id DESC"
+            "(sub.reaction_cnt + sub.comment_cnt) DESC, sub.created_at DESC, sub.id DESC"
             if clean_sort == "popular"
-            else "p.created_at DESC, p.id DESC"
+            else "sub.created_at DESC, sub.id DESC"
         )
         offset = (page - 1) * per_page
 
@@ -680,33 +691,36 @@ class CommunityService:
             )
             rows = conn.execute(
                 f"""
-                SELECT
-                    p.id,
-                    p.author_id,
-                    pr.username AS author_username,
-                    pr.display_name AS author_display_name,
-                    p.anilist_id,
-                    p.anime_title_snapshot,
-                    p.anime_poster_snapshot,
-                    p.category,
-                    p.title,
-                    p.body,
-                    p.spoiler,
-                    p.created_at,
-                    p.updated_at,
-                    (
-                        SELECT COUNT(*)
-                        FROM reactions r
-                        WHERE r.target_type = 'post' AND r.target_id = p.id
-                    ) AS reaction_cnt,
-                    (
-                        SELECT COUNT(*)
-                        FROM comments c
-                        WHERE c.target_type = 'post' AND c.target_id = p.id
-                    ) AS comment_cnt
-                FROM posts p
-                JOIN profiles pr ON pr.id = p.author_id
-                {where_sql}
+                SELECT sub.*
+                FROM (
+                    SELECT
+                        p.id,
+                        p.author_id,
+                        pr.username AS author_username,
+                        pr.display_name AS author_display_name,
+                        p.anilist_id,
+                        p.anime_title_snapshot,
+                        p.anime_poster_snapshot,
+                        p.category,
+                        p.title,
+                        p.body,
+                        p.spoiler,
+                        p.created_at,
+                        p.updated_at,
+                        (
+                            SELECT COUNT(*)
+                            FROM reactions r
+                            WHERE r.target_type = 'post' AND r.target_id = p.id
+                        ) AS reaction_cnt,
+                        (
+                            SELECT COUNT(*)
+                            FROM comments c
+                            WHERE c.target_type = 'post' AND c.target_id = p.id
+                        ) AS comment_cnt
+                    FROM posts p
+                    JOIN profiles pr ON pr.id = p.author_id
+                    {where_sql}
+                ) AS sub
                 ORDER BY {order_sql}
                 LIMIT ? OFFSET ?;
                 """,
@@ -866,7 +880,7 @@ class CommunityService:
                 )
 
             try:
-                cursor = conn.execute(
+                inserted = conn.execute(
                     """
                     INSERT INTO reviews (
                         author_id,
@@ -878,7 +892,8 @@ class CommunityService:
                         body,
                         spoiler
                     )
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?);
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                    RETURNING id;
                     """,
                     (
                         clean_author_id,
@@ -890,14 +905,18 @@ class CommunityService:
                         clean_body,
                         1 if clean_spoiler else 0,
                     ),
-                )
-            except sqlite3.IntegrityError as exc:
+                ).fetchone()
+            except get_integrity_error_types() as exc:
+                if not is_unique_violation(exc):
+                    raise
                 raise CommunityConflictError(
                     "You have already reviewed this anime.",
                     code="REVIEW_ALREADY_EXISTS",
                 ) from exc
 
-            review_id = cursor.lastrowid
+            if inserted is None:
+                raise CommunityError("Created review could not be retrieved.", status_code=500)
+            review_id = inserted["id"]
             row = self._load_review_row(conn, review_id)
             if row is None:
                 raise CommunityError("Created review could not be retrieved.", status_code=500)
@@ -937,9 +956,9 @@ class CommunityService:
 
         where_sql = f"WHERE {' AND '.join(where_clauses)}" if where_clauses else ""
         order_sql = (
-            "(reaction_cnt + comment_cnt) DESC, r.created_at DESC, r.id DESC"
+            "(sub.reaction_cnt + sub.comment_cnt) DESC, sub.created_at DESC, sub.id DESC"
             if clean_sort == "popular"
-            else "r.created_at DESC, r.id DESC"
+            else "sub.created_at DESC, sub.id DESC"
         )
         offset = (page - 1) * per_page
 
@@ -957,33 +976,36 @@ class CommunityService:
             )
             rows = conn.execute(
                 f"""
-                SELECT
-                    r.id,
-                    r.author_id,
-                    pr.username AS author_username,
-                    pr.display_name AS author_display_name,
-                    r.anilist_id,
-                    r.anime_title_snapshot,
-                    r.anime_poster_snapshot,
-                    r.rating,
-                    r.title,
-                    r.body,
-                    r.spoiler,
-                    r.created_at,
-                    r.updated_at,
-                    (
-                        SELECT COUNT(*)
-                        FROM reactions rx
-                        WHERE rx.target_type = 'review' AND rx.target_id = r.id
-                    ) AS reaction_cnt,
-                    (
-                        SELECT COUNT(*)
-                        FROM comments c
-                        WHERE c.target_type = 'review' AND c.target_id = r.id
-                    ) AS comment_cnt
-                FROM reviews r
-                JOIN profiles pr ON pr.id = r.author_id
-                {where_sql}
+                SELECT sub.*
+                FROM (
+                    SELECT
+                        r.id,
+                        r.author_id,
+                        pr.username AS author_username,
+                        pr.display_name AS author_display_name,
+                        r.anilist_id,
+                        r.anime_title_snapshot,
+                        r.anime_poster_snapshot,
+                        r.rating,
+                        r.title,
+                        r.body,
+                        r.spoiler,
+                        r.created_at,
+                        r.updated_at,
+                        (
+                            SELECT COUNT(*)
+                            FROM reactions rx
+                            WHERE rx.target_type = 'review' AND rx.target_id = r.id
+                        ) AS reaction_cnt,
+                        (
+                            SELECT COUNT(*)
+                            FROM comments c
+                            WHERE c.target_type = 'review' AND c.target_id = r.id
+                        ) AS comment_cnt
+                    FROM reviews r
+                    JOIN profiles pr ON pr.id = r.author_id
+                    {where_sql}
+                ) AS sub
                 ORDER BY {order_sql}
                 LIMIT ? OFFSET ?;
                 """,
@@ -1254,14 +1276,17 @@ class CommunityService:
                         code="MAX_REPLY_DEPTH_EXCEEDED",
                     )
 
-            cursor = conn.execute(
+            inserted = conn.execute(
                 """
                 INSERT INTO comments (author_id, target_type, target_id, parent_id, body)
-                VALUES (?, ?, ?, ?, ?);
+                VALUES (?, ?, ?, ?, ?)
+                RETURNING id;
                 """,
                 (clean_author_id, clean_target_type, clean_target_id, clean_parent_id, clean_body),
-            )
-            comment_id = cursor.lastrowid
+            ).fetchone()
+            if inserted is None:
+                raise CommunityError("Created comment could not be retrieved.", status_code=500)
+            comment_id = inserted["id"]
             row = self._load_comment_row(conn, comment_id)
             if row is None:
                 raise CommunityError("Created comment could not be retrieved.", status_code=500)

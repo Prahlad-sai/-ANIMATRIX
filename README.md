@@ -164,12 +164,14 @@ python -m unittest discover -s backend/tests -v
 
 ---
 
-## Current Limitations & Deployment Notes
+## Deployment Architecture & Notes
 
-ANIMATRIX 2.0 is currently configured for **local development** and does not yet ship with a one-click cloud deployment setup. Before hosting publicly, note the following:
+ANIMATRIX 2.0 supports both **local development** and **production deployment** (including Render Web Service + managed PostgreSQL such as Neon, configured in `render.yaml`):
 
-- **WSGI server & manifest placement:** `backend/requirements.txt` contains only runtime libraries (`Flask`, `python-dotenv`, `requests`) and does not include `gunicorn` or `waitress`. Most PaaS platforms also expect `requirements.txt` at the repository root unless configured manually.
-- **SQLite persistence:** The default SQLite database (`instance/animatrix.db`) relies on local disk storage, which is wiped across restarts on stateless/ephemeral container hosts unless a persistent volume is mounted or the database layer is migrated.
-- **Single-process caches & rate limiting:** Caching (`TTLCache`) and sliding-window rate limiters live in process memory (`app.extensions`) and read `request.remote_addr` directly without reverse-proxy (`ProxyFix`) middleware.
-- **HTTPS cookies:** `SESSION_COOKIE_SECURE` defaults to `false` in `.env.example` for local HTTP development and should be set to `true` behind HTTPS.
+- **WSGI server & runtime:** Production dependencies in `backend/requirements.txt` include `gunicorn`, `psycopg[binary]`, and `psycopg-pool`, with Python `3.13.6` pinned in `.python-version`. In `render.yaml`, Render serves the Flask application through Gunicorn using a single-worker threaded process (`gunicorn -w 1 --threads 4 --timeout 120 --bind 0.0.0.0:$PORT backend.app:app`), which keeps in-memory `TTLCache` and sliding-window rate limiters coherent per instance.
+- **Dual-backend database (PostgreSQL & SQLite):** Setting `DATABASE_URL` configures PostgreSQL with pooled connections (intended for production hosts such as Neon). Leaving `DATABASE_URL` empty keeps local development on SQLite via `DATABASE_PATH` (`instance/animatrix.db`).
+- **Required Render environment configuration:**
+  - Configure `FLASK_SECRET_KEY`, `DATABASE_URL`, and `GEMINI_API_KEY` privately in the Render Dashboard (`sync: false` in `render.yaml`, alongside optional `TRACE_MOE_API_KEY`), and never commit real credentials.
+  - Set `GEMINI_MODEL` to `gemini-3.5-flash-lite` (explicitly set in `render.yaml`).
+  - Configure `FLASK_ENV=production`, `FLASK_DEBUG=false`, `SESSION_COOKIE_SECURE=true`, and `TRUST_PROXY_HEADERS=true` in production so `ProxyFix` trusts the Render reverse proxy (`X-Forwarded-For` / `X-Forwarded-Proto`) and session cookies require HTTPS.
 - **Rate-limit config note:** As documented in `.env.example`, `LIBRARY_WRITE_RATE_LIMIT_PER_MINUTE` is not loaded from `.env` by `backend/config.py`; library write endpoints fall back to `COMMUNITY_WRITE_RATE_LIMIT_PER_MINUTE`.

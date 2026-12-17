@@ -70,6 +70,7 @@ def _make_library_test_config(
 ) -> type[Config]:
     class LibraryTestConfig(Config):
         TESTING = True
+        DATABASE_URL = None
         DATABASE_PATH = str(db_path)
         SECRET_KEY = "library-test-secret-key-0123456789abcdef"
         SESSION_COOKIE_SECURE = False

@@ -38,7 +38,7 @@ recommendations_bp = Blueprint(
 def init_recommendation_services(app: Any) -> RecommendationService:
     """Attach recommendation service dependencies to the Flask app."""
     init_auth_services(app)
-    db_manager = app.extensions.get("db_manager") or DatabaseManager(app.config["DATABASE_PATH"])
+    db_manager = app.extensions.get("db_manager") or DatabaseManager.from_config(app.config)
     app.extensions["db_manager"] = db_manager
 
     anilist_client = app.extensions.get("anilist_client")

@@ -27,6 +27,7 @@ def _build_test_config(
 ) -> type[Config]:
     class TestAuthConfig(Config):
         TESTING = True
+        DATABASE_URL = None
         DATABASE_PATH = str(db_path)
         SECRET_KEY = secret_key
         SESSION_COOKIE_SECURE = session_cookie_secure

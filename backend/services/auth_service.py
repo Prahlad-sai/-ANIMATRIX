@@ -9,9 +9,19 @@ from typing import Any
 from werkzeug.security import check_password_hash, generate_password_hash
 
 try:
-    from backend.database import DatabaseManager
+    from backend.database import (
+        DatabaseManager,
+        get_constraint_name,
+        get_integrity_error_types,
+        is_unique_violation,
+    )
 except ImportError:
-    from database import DatabaseManager
+    from database import (
+        DatabaseManager,
+        get_constraint_name,
+        get_integrity_error_types,
+        is_unique_violation,
+    )
 
 EMAIL_PATTERN = re.compile(
     r"^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@"
@@ -220,14 +230,17 @@ class AuthService:
                 )
 
             try:
-                cursor = conn.execute(
+                user_row = conn.execute(
                     """
                     INSERT INTO users (email, password_hash)
-                    VALUES (?, ?);
+                    VALUES (?, ?)
+                    RETURNING id;
                     """,
                     (clean_email, password_hash),
-                )
-                user_id = cursor.lastrowid
+                ).fetchone()
+                if user_row is None:
+                    raise AuthError("User record could not be created.", status_code=500)
+                user_id = user_row["id"]
                 conn.execute(
                     """
                     INSERT INTO profiles (id, username, display_name, bio)
@@ -235,14 +248,25 @@ class AuthService:
                     """,
                     (user_id, clean_username, clean_display_name),
                 )
-            except sqlite3.IntegrityError as exc:
+            except get_integrity_error_types() as exc:
+                if not is_unique_violation(exc):
+                    raise
+                constraint_name = get_constraint_name(exc)
                 message = str(exc).lower()
-                if "users.email" in message or "email" in message:
+                if (
+                    "users_email" in constraint_name
+                    or "users.email" in message
+                    or "email" in message
+                ):
                     raise AuthConflictError(
                         "An account with this email already exists.",
                         code="EMAIL_TAKEN",
                     ) from exc
-                if "profiles.username" in message or "username" in message:
+                if (
+                    "profiles_username" in constraint_name
+                    or "profiles.username" in message
+                    or "username" in message
+                ):
                     raise AuthConflictError(
                         "This username is already taken.",
                         code="USERNAME_TAKEN",

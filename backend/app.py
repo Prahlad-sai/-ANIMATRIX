@@ -5,9 +5,10 @@ from __future__ import annotations
 from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 try:
-    from backend.config import Config
+    from backend.config import Config, is_production_env, validate_production_config
     from backend.routes import (
         animai_bp,
         anime_bp,
@@ -25,7 +26,7 @@ try:
         recommendations_bp,
     )
 except ImportError:  # Allows running directly via `python backend/app.py`
-    from config import Config
+    from config import Config, is_production_env, validate_production_config
     from routes import (
         animai_bp,
         anime_bp,
@@ -55,6 +56,25 @@ def create_app(config_object: type[Config] = Config) -> Flask:
     )
     app.config.from_object(config_object)
     app.json.sort_keys = False
+    # Prevent TESTING subclasses of Config from inheriting a live DATABASE_URL from .env
+    # unless DATABASE_URL was explicitly declared on that test configuration.
+    if bool(app.config.get("TESTING", False)) and "DATABASE_URL" not in getattr(
+        config_object, "__dict__", {}
+    ):
+        app.config["DATABASE_URL"] = None
+    validate_production_config(app.config)
+
+    if is_production_env(app.config.get("ENV_NAME")) and bool(
+        app.config.get("TRUST_PROXY_HEADERS", False)
+    ):
+        app.wsgi_app = ProxyFix(
+            app.wsgi_app,
+            x_for=1,
+            x_proto=1,
+            x_host=0,
+            x_port=0,
+            x_prefix=0,
+        )
 
     init_animai_services(app)
     init_auth_services(app)

@@ -6,6 +6,7 @@ import io
 import json
 import struct
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -49,8 +50,15 @@ def make_valid_png() -> bytes:
 
 class TestAnimaiRoutes(unittest.TestCase):
     def setUp(self):
-        self.app = create_app(Config)
-        self.app.testing = True
+        self._tmpdir = tempfile.TemporaryDirectory()
+        db_path = Path(self._tmpdir.name) / "animai_test.db"
+
+        class AnimaiTestConfig(Config):
+            TESTING = True
+            DATABASE_URL = None
+            DATABASE_PATH = str(db_path)
+
+        self.app = create_app(AnimaiTestConfig)
         self.client = self.app.test_client()
 
         self.secret_key = "AIzaTestSecretKeyNeverExpose"
@@ -69,6 +77,9 @@ class TestAnimaiRoutes(unittest.TestCase):
             gemini_client=self.gemini_client,
             anilist_client=self.mock_anilist,
         )
+
+    def tearDown(self):
+        self._tmpdir.cleanup()
 
     def test_status_configured_and_missing_key_without_network_call(self):
         resp = self.client.get("/api/animai/status")

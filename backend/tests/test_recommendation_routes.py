@@ -55,6 +55,7 @@ def _make_summary(
 def _make_test_config(db_path: Path) -> type[Config]:
     class RecommendationTestConfig(Config):
         TESTING = True
+        DATABASE_URL = None
         DATABASE_PATH = str(db_path)
         SECRET_KEY = "rec-route-test-secret-key-0123456789"
         SESSION_COOKIE_SECURE = False

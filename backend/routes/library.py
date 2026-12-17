@@ -41,7 +41,7 @@ library_bp = Blueprint("library", __name__, url_prefix="/api/library")
 def init_library_services(app: Any) -> LibraryService:
     """Attach library service dependencies and write rate limiter to the Flask app."""
     init_auth_services(app)
-    db_manager = app.extensions.get("db_manager") or DatabaseManager(app.config["DATABASE_PATH"])
+    db_manager = app.extensions.get("db_manager") or DatabaseManager.from_config(app.config)
     app.extensions["db_manager"] = db_manager
 
     anilist_client = app.extensions.get("anilist_client")

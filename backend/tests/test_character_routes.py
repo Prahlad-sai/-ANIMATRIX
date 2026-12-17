@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import MagicMock
@@ -260,8 +261,15 @@ def _sample_detail_payload() -> dict:
 
 class TestCharacterRoutes(unittest.TestCase):
     def setUp(self) -> None:
-        self.app = create_app(Config)
-        self.app.testing = True
+        self._tmpdir = tempfile.TemporaryDirectory()
+        db_path = Path(self._tmpdir.name) / "character_test.db"
+
+        class CharacterTestConfig(Config):
+            TESTING = True
+            DATABASE_URL = None
+            DATABASE_PATH = str(db_path)
+
+        self.app = create_app(CharacterTestConfig)
         self.client = self.app.test_client()
 
         self.mock_session = MagicMock()
@@ -272,6 +280,9 @@ class TestCharacterRoutes(unittest.TestCase):
             session=self.mock_session,
         )
         self.app.extensions["anilist_client"] = self.anilist_client
+
+    def tearDown(self) -> None:
+        self._tmpdir.cleanup()
 
     def test_popular_characters_formats_filters_adult_media_and_caches(self) -> None:
         self.mock_session.post.return_value = _make_mock_response(200, _sample_page_payload())

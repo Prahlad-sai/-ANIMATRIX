@@ -35,7 +35,7 @@ _SORT_ORDER_CLAUSES = {
     "updated": "updated_at DESC, id DESC",
     "score": "CASE WHEN score IS NULL THEN 1 ELSE 0 END ASC, score DESC, updated_at DESC, id DESC",
     "progress": "progress DESC, updated_at DESC, id DESC",
-    "title": "anime_title_snapshot COLLATE NOCASE ASC, id ASC",
+    "title": "LOWER(anime_title_snapshot) ASC, anime_title_snapshot ASC, id ASC",
 }
 
 

@@ -26,6 +26,7 @@ def _make_profile_test_config(
 ) -> type[Config]:
     class ProfileTestConfig(Config):
         TESTING = True
+        DATABASE_URL = None
         DATABASE_PATH = str(db_path)
         SECRET_KEY = secret_key
         SESSION_COOKIE_SECURE = False
