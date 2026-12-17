@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Identify a Frame · ANIMATRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="identify-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" data-sidebar aria-label="Primary">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-text">ANIMATRIX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="home.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+              </svg>
+              <span class="nav-label">Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link nav-link--identify is-active" href="identify.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H5v3"></path>
+                <path d="M16 4h3v3"></path>
+                <path d="M8 20H5v-3"></path>
+                <path d="M16 20h3v-3"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+              <span class="nav-label">Identify</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="characters.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+              </svg>
+              <span class="nav-label">Characters</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="library.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+              <span class="nav-label">Library</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="animai.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+              </svg>
+              <span class="nav-label">ANIMAI</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="community.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.4"></circle>
+                <circle cx="16" cy="9" r="2.4"></circle>
+                <path d="M4.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+                <path d="M12.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+              </svg>
+              <span class="nav-label">Community</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-tagline">Every Frame Has a Story.</p>
+    </aside>
+
+    <div class="app-column" data-app-column>
+      <header class="topbar">
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-toggle
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label visually-hidden">Open menu</span>
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M5 7h14"></path>
+            <path d="M5 12h14"></path>
+            <path d="M5 17h14"></path>
+          </svg>
+        </button>
+
+        <form class="search" data-search role="search">
+          <label class="visually-hidden" for="anime-search">Search anime</label>
+          <input
+            class="search-input"
+            id="anime-search"
+            name="q"
+            type="search"
+            placeholder="Search anime"
+            maxlength="80"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </form>
+
+        <a class="identify-button" href="home.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+          </svg>
+          Explore Anime
+        </a>
+
+        <div class="auth-slot" data-auth-slot="topbar">
+          <span class="guest-library">Guest library</span>
+        </div>
+      </header>
+
+      <p class="shell-message" data-shell-message role="status" aria-live="polite"></p>
+
+      <main id="main" class="content">
+        <section class="identify-studio surface-dark" aria-labelledby="identify-heading">
+          <div class="identify-hero">
+            <span class="eyebrow-pill">trace.moe + AniList · Scene Lookup</span>
+            <h1 id="identify-heading" class="identify-hero__title">Identify Any Anime Frame</h1>
+            <p class="identify-hero__desc">
+              Upload, drop, or paste an uncropped anime screenshot (JPEG, PNG, or WebP, max 8 MB) to
+              find the anime title, episode, and matching timestamp. Screenshots are sent only to the
+              ANIMATRIX backend for matching and are never stored permanently.
+            </p>
+          </div>
+
+          <div class="identify-workspace" role="region" aria-label="Screenshot upload and preview">
+            <form class="identify-upload-card" data-identify-form novalidate>
+              <input
+                type="file"
+                id="screenshot-input"
+                class="visually-hidden"
+                accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                data-file-input
+              >
+
+              <div
+                class="dropzone"
+                data-dropzone
+                tabindex="0"
+                role="button"
+                aria-label="Drop an anime screenshot here, press Enter to browse files, or paste with Ctrl+V"
+              >
+                <div class="dropzone__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 4H5v3"></path>
+                    <path d="M16 4h3v3"></path>
+                    <path d="M8 20H5v-3"></path>
+                    <path d="M16 20h3v-3"></path>
+                    <path d="M12 16V9"></path>
+                    <path d="m9 12 3-3 3 3"></path>
+                  </svg>
+                </div>
+                <p class="dropzone__title">Drop your anime screenshot here</p>
+                <p class="dropzone__hint">
+                  Or paste from clipboard (<kbd>Ctrl+V</kbd>) · JPEG, PNG, WebP up to 8 MB
+                </p>
+              </div>
+
+              <div class="dropzone__browse">
+                <span class="dropzone__browse-note">Prefer to pick from disk?</span>
+                <button type="button" class="btn btn--secondary btn--sm" data-browse-btn>
+                  Browse Files
+                </button>
+              </div>
+
+              <div class="identify-options">
+                <label class="identify-checkbox" for="cut-borders">
+                  <input type="checkbox" id="cut-borders" data-cut-borders checked>
+                  <span>Auto-crop black borders (recommended for phone or letterboxed screenshots)</span>
+                </label>
+              </div>
+
+              <div class="identify-actions">
+                <button type="submit" class="btn btn--primary" data-identify-submit disabled>
+                  Identify Anime
+                </button>
+                <button type="button" class="btn btn--ghost" data-identify-clear disabled>
+                  Clear
+                </button>
+              </div>
+            </form>
+
+            <aside class="identify-preview-card" aria-label="Selected screenshot preview">
+              <div class="identify-preview-card__header">
+                <span class="identify-preview-card__label">Frame Preview</span>
+                <span class="genre-badge genre-badge--cyan" data-preview-meta>No file selected</span>
+              </div>
+
+              <div class="preview-stage" data-preview-stage>
+                <div class="preview-stage__empty" data-preview-empty>
+                  <p class="preview-stage__empty-title">Waiting for a screenshot</p>
+                  <p class="preview-stage__empty-text">
+                    Full-screen, uncropped anime frames give the highest match accuracy.
+                  </p>
+                </div>
+                <img class="preview-stage__img" data-preview-img alt="Selected anime screenshot preview" hidden>
+                <span class="preview-reticle preview-reticle--tl" aria-hidden="true"></span>
+                <span class="preview-reticle preview-reticle--tr" aria-hidden="true"></span>
+                <span class="preview-reticle preview-reticle--bl" aria-hidden="true"></span>
+                <span class="preview-reticle preview-reticle--br" aria-hidden="true"></span>
+              </div>
+
+              <p class="identify-preview-card__filename" data-preview-filename>
+                Select or paste an image to inspect it before scanning.
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        <section class="identify-results-section surface-light" aria-labelledby="results-heading">
+          <div class="identify-results-section__header">
+            <div class="identify-results-section__title-group">
+              <span class="eyebrow-pill eyebrow-pill--violet">Frame Matches</span>
+              <h2 id="results-heading" class="identify-results-section__title">Match Results</h2>
+              <p class="identify-results-section__subtitle" data-results-status aria-live="polite">
+                Upload a screenshot and click Identify Anime to scan.
+              </p>
+            </div>
+          </div>
+
+          <div data-identify-results></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/identify.js"></script>
+</body>
+</html>

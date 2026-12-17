@@ -1,0 +1,139 @@
+/*
+  ANIMATRIX 2.0 — Neo Pop Base Foundation
+  Stage 2: Document defaults, hybrid surface wrappers, typography, focus visibility, and reduced motion.
+  Load tokens.css before this file.
+*/
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  color-scheme: dark light;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-body);
+  font-size: var(--text-md);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-body);
+  color: var(--ink-primary);
+  background-color: var(--surface-canvas);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.surface-light {
+  color-scheme: light;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+.surface-dark {
+  color-scheme: dark;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+}
+
+::selection {
+  background: var(--pop-yellow);
+  color: var(--pop-ink);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--ink-primary);
+}
+
+.tnum,
+time,
+meter,
+progress {
+  font-variant-numeric: tabular-nums;
+}
+
+p,
+li,
+figcaption,
+small {
+  color: inherit;
+}
+
+small {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
+a {
+  color: var(--ink-blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--ink-coral);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring-surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

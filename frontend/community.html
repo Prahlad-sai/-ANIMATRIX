@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Community · ANIMATRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="community-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" data-sidebar aria-label="Primary">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-text">ANIMATRIX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="home.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+              </svg>
+              <span class="nav-label">Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link nav-link--identify" href="identify.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H5v3"></path>
+                <path d="M16 4h3v3"></path>
+                <path d="M8 20H5v-3"></path>
+                <path d="M16 20h3v-3"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+              <span class="nav-label">Identify</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="characters.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+              </svg>
+              <span class="nav-label">Characters</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="library.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+              <span class="nav-label">Library</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="animai.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+              </svg>
+              <span class="nav-label">ANIMAI</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link is-active" href="community.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.4"></circle>
+                <circle cx="16" cy="9" r="2.4"></circle>
+                <path d="M4.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+                <path d="M12.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+              </svg>
+              <span class="nav-label">Community</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-tagline">Every Frame Has a Story.</p>
+    </aside>
+
+    <div class="app-column" data-app-column>
+      <header class="topbar">
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-toggle
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label visually-hidden">Open menu</span>
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M5 7h14"></path>
+            <path d="M5 12h14"></path>
+            <path d="M5 17h14"></path>
+          </svg>
+        </button>
+
+        <form class="search" data-search role="search">
+          <label class="visually-hidden" for="anime-search">Search anime</label>
+          <input
+            class="search-input"
+            id="anime-search"
+            name="q"
+            type="search"
+            placeholder="Search anime"
+            maxlength="80"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </form>
+
+        <a class="identify-button" href="identify.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4H5v3"></path>
+            <path d="M16 4h3v3"></path>
+            <path d="M8 20H5v-3"></path>
+            <path d="M16 20h3v-3"></path>
+            <circle cx="12" cy="12" r="2.25"></circle>
+          </svg>
+          Identify a frame
+        </a>
+
+        <div class="auth-slot" data-auth-slot="topbar">
+          <span class="guest-library">Guest library</span>
+        </div>
+      </header>
+
+      <p class="shell-message" data-shell-message role="status" aria-live="polite"></p>
+
+      <main id="main" class="content">
+        <section class="community-studio surface-dark" aria-labelledby="community-heading">
+          <header class="community-header">
+            <div class="community-header__copy">
+              <span class="eyebrow-pill">Discussions, Reviews &amp; Reactions</span>
+              <h1 id="community-heading" class="community-header__title">ANIMATRIX Community Hub</h1>
+              <p class="community-header__desc">
+                Share episode theories, ask for recommendations, publish 1–10 anime reviews, and track your
+                community activity across ANIMATRIX.
+              </p>
+            </div>
+
+            <div class="community-header__actions">
+              <button type="button" id="community-new-post-btn" class="btn btn--primary" data-community-new-post>
+                New Post
+              </button>
+              <button type="button" id="community-write-review-btn" class="btn btn--secondary" data-community-new-review>
+                Write Review
+              </button>
+            </div>
+          </header>
+        </section>
+
+        <section class="community-stage surface-light" aria-labelledby="community-stage-heading">
+          <h2 id="community-stage-heading" class="visually-hidden">Community Discussions, Reviews, and Activity</h2>
+
+          <section id="community-tabs" class="tabs community-tabs" data-community-tabs aria-label="Community views">
+            <div class="tab-list" role="tablist" aria-label="Community sections">
+              <button
+                type="button"
+                id="community-tab-posts"
+                class="tab is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="community-panel-feed"
+                data-community-tab="posts"
+              >
+                Discussions
+              </button>
+              <button
+                type="button"
+                id="community-tab-reviews"
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="community-panel-feed"
+                data-community-tab="reviews"
+                tabindex="-1"
+              >
+                Reviews
+              </button>
+              <button
+                type="button"
+                id="community-tab-activity"
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="community-panel-activity"
+                data-community-tab="activity"
+                tabindex="-1"
+              >
+                My Activity
+              </button>
+            </div>
+
+            <div id="community-panel-feed" class="community-panel" role="tabpanel" aria-labelledby="community-tab-posts">
+              <section id="community-toolbar" class="community-toolbar" aria-label="Feed filters and sorting">
+                <div id="community-category-row" class="community-toolbar__row">
+                  <div
+                    id="community-category-chips"
+                    class="genre-list"
+                    role="group"
+                    aria-label="Filter posts by category"
+                  ></div>
+                </div>
+
+                <div class="community-toolbar__row">
+                  <div class="community-toolbar__controls">
+                    <div id="community-anime-picker" class="anime-picker">
+                      <label class="visually-hidden" for="community-anime-filter-input">Filter by anime</label>
+                      <div class="anime-picker__input-wrap">
+                        <input
+                          id="community-anime-filter-input"
+                          class="anime-picker__input"
+                          type="search"
+                          placeholder="Filter by anime title..."
+                          maxlength="80"
+                          autocomplete="off"
+                          aria-autocomplete="list"
+                          aria-expanded="false"
+                          aria-controls="community-anime-picker-dropdown"
+                        >
+                      </div>
+                      <div
+                        id="community-anime-picker-dropdown"
+                        class="anime-picker__dropdown"
+                        role="listbox"
+                        aria-label="Matching anime"
+                        hidden
+                      ></div>
+                    </div>
+
+                    <label class="community-sort" for="community-sort-select">
+                      <span>Sort</span>
+                      <select id="community-sort-select" class="community-sort__select" name="sort">
+                        <option value="newest" selected>Newest</option>
+                        <option value="popular">Most Popular</option>
+                      </select>
+                    </label>
+
+                    <button type="button" id="community-reset-filters-btn" class="btn btn--ghost btn--sm" hidden>
+                      Reset
+                    </button>
+                  </div>
+
+                  <div id="community-active-anime-chip" class="anime-filter-active" hidden>
+                    <span id="community-active-anime-label"></span>
+                    <button
+                      type="button"
+                      id="community-clear-anime-btn"
+                      class="btn btn--ghost btn--sm"
+                      aria-label="Clear anime filter"
+                    >
+                      Clear
+                    </button>
+                  </div>
+                </div>
+
+                <div class="community-toolbar__meta">
+                  <p id="community-feed-status" class="tnum" aria-live="polite">Loading community feed...</p>
+                </div>
+              </section>
+
+              <div id="community-feed" class="community-feed" aria-live="polite"></div>
+              <div id="community-pagination"></div>
+            </div>
+
+            <div
+              id="community-panel-activity"
+              class="community-panel"
+              role="tabpanel"
+              aria-labelledby="community-tab-activity"
+              hidden
+            >
+              <div id="community-activity-state" aria-live="polite"></div>
+
+              <div id="community-activity-content" class="activity-groups" hidden>
+                <div id="community-activity-stats" class="activity-stats" aria-label="Activity statistics">
+                  <div class="activity-stat">
+                    <span id="activity-stat-posts" class="activity-stat__value tnum">0</span>
+                    <span class="activity-stat__label">Posts Created</span>
+                  </div>
+                  <div class="activity-stat">
+                    <span id="activity-stat-reviews" class="activity-stat__value tnum">0</span>
+                    <span class="activity-stat__label">Anime Reviews</span>
+                  </div>
+                  <div class="activity-stat">
+                    <span id="activity-stat-comments" class="activity-stat__value tnum">0</span>
+                    <span class="activity-stat__label">Comments Written</span>
+                  </div>
+                  <div class="activity-stat">
+                    <span id="activity-stat-reactions" class="activity-stat__value tnum">0</span>
+                    <span class="activity-stat__label">Reactions Given</span>
+                  </div>
+                </div>
+
+                <section class="activity-group" aria-labelledby="activity-posts-heading">
+                  <h2 id="activity-posts-heading" class="activity-group__title">Recent Discussions</h2>
+                  <div id="community-activity-posts" class="community-list"></div>
+                </section>
+
+                <section class="activity-group" aria-labelledby="activity-reviews-heading">
+                  <h2 id="activity-reviews-heading" class="activity-group__title">Recent Reviews</h2>
+                  <div id="community-activity-reviews" class="community-list"></div>
+                </section>
+
+                <section class="activity-group" aria-labelledby="activity-comments-heading">
+                  <h2 id="activity-comments-heading" class="activity-group__title">Recent Comments</h2>
+                  <div id="community-activity-comments" class="community-list"></div>
+                </section>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="community-comments-modal-host" hidden>
+    <div id="community-comments-modal-body">
+      <div id="community-comments-context" class="community-modal-context"></div>
+      <div id="community-comments-thread"></div>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/community_ui.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>

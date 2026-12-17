@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ANIMAI · ANIMATRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="animai-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" data-sidebar aria-label="Primary">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-text">ANIMATRIX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="home.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+              </svg>
+              <span class="nav-label">Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link nav-link--identify" href="identify.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H5v3"></path>
+                <path d="M16 4h3v3"></path>
+                <path d="M8 20H5v-3"></path>
+                <path d="M16 20h3v-3"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+              <span class="nav-label">Identify</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="characters.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+              </svg>
+              <span class="nav-label">Characters</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="library.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+              <span class="nav-label">Library</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link is-active" href="animai.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+              </svg>
+              <span class="nav-label">ANIMAI</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="community.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.4"></circle>
+                <circle cx="16" cy="9" r="2.4"></circle>
+                <path d="M4.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+                <path d="M12.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+              </svg>
+              <span class="nav-label">Community</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-tagline">Every Frame Has a Story.</p>
+    </aside>
+
+    <div class="app-column" data-app-column>
+      <header class="topbar">
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-toggle
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label visually-hidden">Open menu</span>
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M5 7h14"></path>
+            <path d="M5 12h14"></path>
+            <path d="M5 17h14"></path>
+          </svg>
+        </button>
+
+        <form class="search" data-search role="search">
+          <label class="visually-hidden" for="anime-search">Search anime</label>
+          <input
+            class="search-input"
+            id="anime-search"
+            name="q"
+            type="search"
+            placeholder="Search anime"
+            maxlength="80"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </form>
+
+        <a class="identify-button" href="identify.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4H5v3"></path>
+            <path d="M16 4h3v3"></path>
+            <path d="M8 20H5v-3"></path>
+            <path d="M16 20h3v-3"></path>
+            <circle cx="12" cy="12" r="2.25"></circle>
+          </svg>
+          Identify a frame
+        </a>
+
+        <div class="auth-slot" data-auth-slot="topbar">
+          <span class="guest-library">Guest library</span>
+        </div>
+      </header>
+
+      <p class="shell-message" data-shell-message role="status" aria-live="polite"></p>
+
+      <main id="main" class="content">
+        <section class="animai-studio surface-dark" aria-labelledby="animai-heading">
+          <header class="animai-header">
+            <div class="animai-header__copy">
+              <span class="eyebrow-pill">Gemini AI + AniList Grounded · AI Companion</span>
+              <h1 id="animai-heading" class="animai-header__title">ANIMAI</h1>
+              <p class="animai-header__desc">
+                Your AI anime companion for recommendations, genre deep dives, watch orders, and
+                lore discussions—powered by Gemini and grounded with verified AniList titles.
+              </p>
+            </div>
+
+            <div class="animai-header__controls">
+              <div class="status-pill" data-status-pill role="status" aria-live="polite">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span data-status-text>Checking Gemini status...</span>
+              </div>
+              <button type="button" class="btn btn--ghost btn--sm" data-refresh-status>
+                Recheck
+              </button>
+              <button type="button" class="btn btn--secondary btn--sm" data-clear-chat disabled>
+                Clear Chat
+              </button>
+            </div>
+          </header>
+
+          <section class="animai-status-banner" data-status-banner hidden aria-live="polite">
+            <div class="animai-status-banner__body">
+              <h2 class="animai-status-banner__title" data-banner-title>Gemini AI Unavailable</h2>
+              <p class="animai-status-banner__text" data-banner-text></p>
+              <p class="animai-status-banner__tip" data-banner-tip></p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" data-banner-recheck>
+              Recheck Status
+            </button>
+          </section>
+        </section>
+
+        <section class="animai-stage surface-light" aria-labelledby="animai-workspace-heading">
+          <h2 id="animai-workspace-heading" class="visually-hidden">ANIMAI Conversation Workspace</h2>
+          <section class="animai-workspace" aria-label="ANIMAI conversation workspace">
+            <div class="animai-prompts">
+              <span class="animai-prompts__label">Suggested prompts:</span>
+              <div class="genre-list" data-prompt-chips></div>
+            </div>
+
+            <div class="chat-log" data-chat-log role="log" aria-live="polite" aria-label="Conversation messages"></div>
+
+            <form class="chat-composer" data-chat-form>
+              <label class="visually-hidden" for="animai-input">Ask ANIMAI</label>
+              <textarea
+                id="animai-input"
+                class="chat-composer__input"
+                data-chat-input
+                rows="2"
+                maxlength="1000"
+                placeholder="Ask ANIMAI for recommendations, anime explanations, or trending picks..."
+              ></textarea>
+
+              <div class="chat-composer__footer">
+                <p class="chat-composer__meta">
+                  <span><kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</span>
+                  <span class="tnum" data-char-count>0 / 1000</span>
+                </p>
+
+                <div class="chat-composer__actions">
+                  <button type="button" class="btn btn--sakura btn--sm" data-cancel-btn hidden>
+                    Stop
+                  </button>
+                  <button type="submit" class="btn btn--primary" data-send-btn>
+                    Send
+                  </button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/animai.js"></script>
+</body>
+</html>

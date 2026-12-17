@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Library · ANIMATRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="library-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" data-sidebar aria-label="Primary">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-text">ANIMATRIX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="home.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+              </svg>
+              <span class="nav-label">Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link nav-link--identify" href="identify.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H5v3"></path>
+                <path d="M16 4h3v3"></path>
+                <path d="M8 20H5v-3"></path>
+                <path d="M16 20h3v-3"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+              <span class="nav-label">Identify</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="characters.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+              </svg>
+              <span class="nav-label">Characters</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link is-active" href="library.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+              <span class="nav-label">Library</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="animai.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+              </svg>
+              <span class="nav-label">ANIMAI</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="community.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.4"></circle>
+                <circle cx="16" cy="9" r="2.4"></circle>
+                <path d="M4.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+                <path d="M12.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+              </svg>
+              <span class="nav-label">Community</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-tagline">Every Frame Has a Story.</p>
+    </aside>
+
+    <div class="app-column" data-app-column>
+      <header class="topbar">
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-toggle
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label visually-hidden">Open menu</span>
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M5 7h14"></path>
+            <path d="M5 12h14"></path>
+            <path d="M5 17h14"></path>
+          </svg>
+        </button>
+
+        <form class="search" data-search role="search">
+          <label class="visually-hidden" for="anime-search">Search anime</label>
+          <input
+            class="search-input"
+            id="anime-search"
+            name="q"
+            type="search"
+            placeholder="Search anime"
+            maxlength="80"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </form>
+
+        <a class="identify-button" href="identify.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4H5v3"></path>
+            <path d="M16 4h3v3"></path>
+            <path d="M8 20H5v-3"></path>
+            <path d="M16 20h3v-3"></path>
+            <circle cx="12" cy="12" r="2.25"></circle>
+          </svg>
+          Identify a frame
+        </a>
+
+        <div class="auth-slot" data-auth-slot="topbar">
+          <span class="guest-library">Guest library</span>
+        </div>
+      </header>
+
+      <p class="shell-message" data-shell-message role="status" aria-live="polite"></p>
+
+      <main id="main" class="content">
+        <header class="library-header">
+          <div class="library-header__copy">
+            <span class="library-eyebrow">Personal Watchlists &amp; Progress</span>
+            <h1 id="library-heading" class="library-header__title">My Library</h1>
+            <p class="library-header__desc">Your personal anime collection, tracked your way.</p>
+          </div>
+
+          <div class="library-header__actions">
+            <a class="btn btn--primary" href="home.html">Explore Anime</a>
+          </div>
+        </header>
+
+        <!-- Page-level access & async states -->
+        <div id="library-state-region" class="library-states" aria-live="polite">
+          <section id="library-state-loading" class="state-panel state-panel--loading" role="status" aria-label="Loading library">
+            <div class="spinner"></div>
+            <h2 class="state-panel__title">Loading your library</h2>
+            <p class="state-panel__message">Restoring your account session and watchlist data...</p>
+          </section>
+
+          <section id="library-state-guest" class="state-panel state-panel--empty" hidden aria-label="Sign in required">
+            <div class="state-panel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+            </div>
+            <h2 class="state-panel__title">Sign in to view your library</h2>
+            <p class="state-panel__message">
+              Create an account or sign in to organize watch statuses, track episodes, and save personal scores.
+            </p>
+            <div class="state-panel__actions">
+              <button type="button" id="library-guest-signin-btn" class="btn btn--primary" data-auth-open="login">
+                Sign In
+              </button>
+              <button type="button" id="library-guest-register-btn" class="btn btn--secondary" data-auth-open="register">
+                Create Account
+              </button>
+            </div>
+          </section>
+
+          <section id="library-state-unavailable" class="state-panel state-panel--error" hidden role="alert" aria-label="Authentication unavailable">
+            <div class="state-panel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4 3.5 19h17z"></path>
+                <path d="M12 9.5v4.5"></path>
+                <circle cx="12" cy="16.5" r="0.75" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </div>
+            <h2 class="state-panel__title">Authentication unavailable</h2>
+            <p id="library-unavailable-message" class="state-panel__message">
+              Account sessions could not be verified right now.
+            </p>
+            <div class="state-panel__actions">
+              <button type="button" id="library-auth-retry-btn" class="btn btn--sakura" data-auth-retry="true">
+                Retry Session Check
+              </button>
+            </div>
+          </section>
+
+          <section id="library-state-error" class="state-panel state-panel--error" hidden role="alert" aria-label="Library error">
+            <div class="state-panel__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 4 3.5 19h17z"></path>
+                <path d="M12 9.5v4.5"></path>
+                <circle cx="12" cy="16.5" r="0.75" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </div>
+            <h2 class="state-panel__title">Unable to load library</h2>
+            <p id="library-error-message" class="state-panel__message">
+              Could not retrieve your anime collection right now.
+            </p>
+            <div class="state-panel__actions">
+              <button type="button" id="library-retry-btn" class="btn btn--sakura">Try Again</button>
+            </div>
+          </section>
+        </div>
+
+        <!-- Authenticated library workspace -->
+        <div id="library-dashboard" class="library-dashboard" hidden>
+          <section id="library-stats" class="library-stats" aria-label="Library summary statistics">
+            <article class="library-stat">
+              <span id="library-stat-total" class="library-stat__value" data-library-stat="totalEntries">0</span>
+              <span class="library-stat__label">Total Tracked</span>
+            </article>
+            <article class="library-stat">
+              <span id="library-stat-episodes" class="library-stat__value" data-library-stat="totalEpisodesWatched">0</span>
+              <span class="library-stat__label">Episodes Watched</span>
+            </article>
+            <article class="library-stat">
+              <span id="library-stat-score" class="library-stat__value" data-library-stat="meanScore">--</span>
+              <span class="library-stat__label">Mean Score</span>
+            </article>
+            <article class="library-stat">
+              <span id="library-stat-watching" class="library-stat__value" data-library-stat="watching">0</span>
+              <span class="library-stat__label">Currently Watching</span>
+            </article>
+          </section>
+
+          <section id="library-toolbar" class="library-toolbar" aria-label="Filter and sort collection">
+            <div class="library-toolbar__row">
+              <div id="library-status-filters" class="library-toolbar__filters" role="group" aria-label="Filter by status">
+                <button type="button" class="genre-badge library-filter-chip is-active" data-library-status="all" aria-pressed="true">
+                  <span>All</span>
+                  <span class="library-filter-chip__count" data-library-status-count="all">0</span>
+                </button>
+                <button type="button" class="genre-badge library-filter-chip" data-library-status="watching" aria-pressed="false">
+                  <span>Watching</span>
+                  <span class="library-filter-chip__count" data-library-status-count="watching">0</span>
+                </button>
+                <button type="button" class="genre-badge library-filter-chip" data-library-status="completed" aria-pressed="false">
+                  <span>Completed</span>
+                  <span class="library-filter-chip__count" data-library-status-count="completed">0</span>
+                </button>
+                <button type="button" class="genre-badge library-filter-chip" data-library-status="plan_to_watch" aria-pressed="false">
+                  <span>Plan to Watch</span>
+                  <span class="library-filter-chip__count" data-library-status-count="plan_to_watch">0</span>
+                </button>
+                <button type="button" class="genre-badge library-filter-chip" data-library-status="on_hold" aria-pressed="false">
+                  <span>On Hold</span>
+                  <span class="library-filter-chip__count" data-library-status-count="on_hold">0</span>
+                </button>
+                <button type="button" class="genre-badge library-filter-chip" data-library-status="dropped" aria-pressed="false">
+                  <span>Dropped</span>
+                  <span class="library-filter-chip__count" data-library-status-count="dropped">0</span>
+                </button>
+              </div>
+
+              <div class="library-toolbar__controls">
+                <label class="library-sort" for="library-sort-select">
+                  <span>Sort</span>
+                  <select id="library-sort-select" class="library-sort__select" data-library-sort>
+                    <option value="updated" selected>Updated</option>
+                    <option value="score">Score</option>
+                    <option value="progress">Progress</option>
+                    <option value="title">Title</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="library-toolbar__meta">
+              <p id="library-count" class="library-count" aria-live="polite">0 anime in view</p>
+            </div>
+          </section>
+
+          <section id="library-collection-states" aria-live="polite">
+            <div id="library-state-empty" class="state-panel state-panel--empty" hidden>
+              <div class="state-panel__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+                </svg>
+              </div>
+              <h2 class="state-panel__title">Your library is empty</h2>
+              <p class="state-panel__message">
+                Browse Explore and open any anime detail card to start tracking your watch status and episode progress.
+              </p>
+              <div class="state-panel__actions">
+                <a class="btn btn--primary" href="home.html">Explore Anime</a>
+              </div>
+            </div>
+
+            <div id="library-state-empty-filtered" class="state-panel state-panel--empty" hidden>
+              <div class="state-panel__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+              </div>
+              <h2 class="state-panel__title">No anime match this status</h2>
+              <p class="state-panel__message">
+                Try switching to another status filter or viewing your full collection.
+              </p>
+              <div class="state-panel__actions">
+                <button type="button" id="library-reset-filter-btn" class="btn btn--secondary">
+                  Show All Anime
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section id="library-grid" class="library-grid" aria-label="Personal anime collection" aria-live="polite"></section>
+
+          <nav id="library-pagination" class="library-pagination" aria-label="Library pagination" hidden>
+            <p class="library-pagination__info">
+              Page <span id="library-current-page">1</span> of <span id="library-total-pages">1</span>
+            </p>
+            <div class="library-pagination__buttons">
+              <button type="button" id="library-prev-btn" class="btn btn--secondary btn--sm" disabled>
+                Previous
+              </button>
+              <button type="button" id="library-next-btn" class="btn btn--secondary btn--sm" disabled>
+                Next
+              </button>
+            </div>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/library_ui.js"></script>
+  <script src="js/library.js"></script>
+</body>
+</html>

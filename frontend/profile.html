@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · ANIMATRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="profile-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" data-sidebar aria-label="Primary">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-text">ANIMATRIX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="home.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+              </svg>
+              <span class="nav-label">Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link nav-link--identify" href="identify.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H5v3"></path>
+                <path d="M16 4h3v3"></path>
+                <path d="M8 20H5v-3"></path>
+                <path d="M16 20h3v-3"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+              <span class="nav-label">Identify</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="characters.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+              </svg>
+              <span class="nav-label">Characters</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="library.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+              <span class="nav-label">Library</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="animai.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+              </svg>
+              <span class="nav-label">ANIMAI</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="community.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.4"></circle>
+                <circle cx="16" cy="9" r="2.4"></circle>
+                <path d="M4.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+                <path d="M12.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+              </svg>
+              <span class="nav-label">Community</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-tagline">Every Frame Has a Story.</p>
+    </aside>
+
+    <div class="app-column" data-app-column>
+      <header class="topbar">
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-toggle
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label visually-hidden">Open menu</span>
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M5 7h14"></path>
+            <path d="M5 12h14"></path>
+            <path d="M5 17h14"></path>
+          </svg>
+        </button>
+
+        <form class="search" data-search role="search">
+          <label class="visually-hidden" for="anime-search">Search anime</label>
+          <input
+            class="search-input"
+            id="anime-search"
+            name="q"
+            type="search"
+            placeholder="Search anime"
+            maxlength="80"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </form>
+
+        <a class="identify-button" href="identify.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4H5v3"></path>
+            <path d="M16 4h3v3"></path>
+            <path d="M8 20H5v-3"></path>
+            <path d="M16 20h3v-3"></path>
+            <circle cx="12" cy="12" r="2.25"></circle>
+          </svg>
+          Identify a frame
+        </a>
+
+        <div class="auth-slot" data-auth-slot="topbar">
+          <span class="guest-library">Guest library</span>
+        </div>
+      </header>
+
+      <p class="shell-message" data-shell-message role="status" aria-live="polite"></p>
+
+      <main id="main" class="content">
+        <div id="profile-state" aria-live="polite"></div>
+
+        <div id="profile-content" class="profile-groups" hidden>
+          <section id="profile-header" class="profile-header" aria-labelledby="profile-display-name">
+            <div class="profile-header__main">
+              <div class="profile-header__identity">
+                <span id="profile-avatar" class="profile-avatar" aria-hidden="true">A</span>
+
+                <div class="profile-header__text">
+                  <span class="profile-eyebrow">Community Member</span>
+                  <div class="profile-title-row">
+                    <h1 id="profile-display-name" class="profile-display-name">Member</h1>
+                    <span id="profile-username" class="profile-username">@member</span>
+                  </div>
+                  <p id="profile-bio" class="profile-bio profile-bio--empty">No bio added yet.</p>
+                  <div class="profile-meta-row">
+                    <span>Joined <time id="profile-joined"></time></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="profile-header__actions">
+                <a class="btn btn--ghost btn--sm" href="community.html">Community Hub</a>
+                <button type="button" id="profile-edit-btn" class="btn btn--primary btn--sm" hidden>
+                  Edit Profile
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section id="profile-stats" class="profile-stats" aria-label="Community statistics">
+            <div class="profile-stat">
+              <span id="profile-stat-posts" class="profile-stat__value">0</span>
+              <span class="profile-stat__label">Posts Created</span>
+            </div>
+            <div class="profile-stat">
+              <span id="profile-stat-reviews" class="profile-stat__value">0</span>
+              <span class="profile-stat__label">Anime Reviews</span>
+            </div>
+            <div class="profile-stat">
+              <span id="profile-stat-comments" class="profile-stat__value">0</span>
+              <span class="profile-stat__label">Comments Written</span>
+            </div>
+            <div class="profile-stat">
+              <span id="profile-stat-reactions" class="profile-stat__value">0</span>
+              <span class="profile-stat__label">Reactions Given</span>
+            </div>
+          </section>
+
+          <section id="profile-tabs" class="tabs profile-tabs" aria-label="Profile views">
+            <div class="tab-list" role="tablist" aria-label="Profile sections">
+              <button
+                type="button"
+                id="profile-tab-overview"
+                class="tab is-active"
+                role="tab"
+                aria-selected="true"
+                aria-controls="profile-panel-overview"
+                data-profile-tab="overview"
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                id="profile-tab-posts"
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="profile-panel-posts"
+                data-profile-tab="posts"
+                tabindex="-1"
+              >
+                Posts
+              </button>
+              <button
+                type="button"
+                id="profile-tab-reviews"
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="profile-panel-reviews"
+                data-profile-tab="reviews"
+                tabindex="-1"
+              >
+                Reviews
+              </button>
+            </div>
+
+            <div
+              id="profile-panel-overview"
+              class="profile-panel"
+              role="tabpanel"
+              aria-labelledby="profile-tab-overview"
+            >
+              <div class="profile-groups">
+                <section class="profile-section" aria-labelledby="profile-recent-posts-heading">
+                  <div class="profile-section__header">
+                    <h2 id="profile-recent-posts-heading" class="profile-section__title">Recent Discussions</h2>
+                    <button type="button" id="profile-view-all-posts-btn" class="btn btn--ghost btn--sm" hidden>
+                      View all posts
+                    </button>
+                  </div>
+                  <div id="profile-recent-posts" class="community-list"></div>
+                </section>
+
+                <section class="profile-section" aria-labelledby="profile-recent-reviews-heading">
+                  <div class="profile-section__header">
+                    <h2 id="profile-recent-reviews-heading" class="profile-section__title">Recent Reviews</h2>
+                    <button type="button" id="profile-view-all-reviews-btn" class="btn btn--ghost btn--sm" hidden>
+                      View all reviews
+                    </button>
+                  </div>
+                  <div id="profile-recent-reviews" class="community-list"></div>
+                </section>
+
+                <section class="profile-section" aria-labelledby="profile-recent-comments-heading">
+                  <div class="profile-section__header">
+                    <h2 id="profile-recent-comments-heading" class="profile-section__title">Recent Comments</h2>
+                  </div>
+                  <div id="profile-recent-comments" class="community-list"></div>
+                </section>
+              </div>
+            </div>
+
+            <div
+              id="profile-panel-posts"
+              class="profile-panel"
+              role="tabpanel"
+              aria-labelledby="profile-tab-posts"
+              hidden
+            >
+              <div id="profile-posts-list" class="community-list" aria-live="polite"></div>
+              <div id="profile-posts-pagination"></div>
+            </div>
+
+            <div
+              id="profile-panel-reviews"
+              class="profile-panel"
+              role="tabpanel"
+              aria-labelledby="profile-tab-reviews"
+              hidden
+            >
+              <div id="profile-reviews-list" class="community-list" aria-live="polite"></div>
+              <div id="profile-reviews-pagination"></div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="profile-comments-modal-host" hidden>
+    <div id="profile-comments-modal-body">
+      <div id="profile-comments-context" class="profile-modal-context"></div>
+      <div id="profile-comments-thread"></div>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/community_ui.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+# Environment files & local secrets (keep .env.example tracked)
+.env
+.env.*
+*.env
+!.env.example
+*.pem
+*.key
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode, caches & test/tool artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Logs, temporary files & backups
+logs/
+*.log
+*.log.*
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*.swo
+*~
+
+# Editor & IDE settings
+.vscode/
+.idea/
+*.code-workspace
+
+# OS-specific artifacts
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+Desktop.ini
+
+# Local SQLite databases & Flask instance folder
+instance/
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*-journal
+*.sqlite*-wal
+*.sqlite*-shm
+
+# Local AI assistant instructions
+AGENTS.md

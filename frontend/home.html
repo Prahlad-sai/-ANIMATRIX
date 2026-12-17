@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore · ANIMATRIX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body class="explore-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app-shell">
+    <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
+
+    <aside id="app-sidebar" class="sidebar" data-sidebar aria-label="Primary">
+      <a class="wordmark" href="index.html">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-text">ANIMATRIX</span>
+      </a>
+
+      <nav class="sidebar-nav" aria-label="Sections">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link is-active" href="home.html" aria-current="page">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <polygon points="14.8,9.2 10.2,8.2 9.2,12.8 13.8,13.8"></polygon>
+              </svg>
+              <span class="nav-label">Explore</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link nav-link--identify" href="identify.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4H5v3"></path>
+                <path d="M16 4h3v3"></path>
+                <path d="M8 20H5v-3"></path>
+                <path d="M16 20h3v-3"></path>
+                <circle cx="12" cy="12" r="2.25"></circle>
+              </svg>
+              <span class="nav-label">Identify</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="characters.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="3"></circle>
+                <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+              </svg>
+              <span class="nav-label">Characters</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="library.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+              </svg>
+              <span class="nav-label">Library</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="animai.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+              </svg>
+              <span class="nav-label">ANIMAI</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-link" href="community.html">
+              <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="9" r="2.4"></circle>
+                <circle cx="16" cy="9" r="2.4"></circle>
+                <path d="M4.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+                <path d="M12.5 18c.7-2 2.2-3 3.5-3s2.8 1 3.5 3"></path>
+              </svg>
+              <span class="nav-label">Community</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p class="sidebar-tagline">Every Frame Has a Story.</p>
+    </aside>
+
+    <div class="app-column" data-app-column>
+      <header class="topbar">
+        <button
+          type="button"
+          class="menu-toggle"
+          data-drawer-toggle
+          aria-controls="app-sidebar"
+          aria-expanded="false"
+        >
+          <span class="menu-toggle-label visually-hidden">Open menu</span>
+          <svg class="menu-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+            <path d="M5 7h14"></path>
+            <path d="M5 12h14"></path>
+            <path d="M5 17h14"></path>
+          </svg>
+        </button>
+
+        <form class="search" data-explore-topbar-search role="search">
+          <label class="visually-hidden" for="anime-search">Search anime</label>
+          <input
+            class="search-input"
+            id="anime-search"
+            name="q"
+            type="search"
+            placeholder="Search anime..."
+            maxlength="80"
+            autocomplete="off"
+            enterkeyhint="search"
+          >
+        </form>
+
+        <a class="identify-button" href="identify.html">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 4H5v3"></path>
+            <path d="M16 4h3v3"></path>
+            <path d="M8 20H5v-3"></path>
+            <path d="M16 20h3v-3"></path>
+            <circle cx="12" cy="12" r="2.25"></circle>
+          </svg>
+          Identify a frame
+        </a>
+
+        <div class="auth-slot" data-auth-slot="topbar">
+          <span class="guest-library">Guest library</span>
+        </div>
+      </header>
+
+      <p class="shell-message" data-shell-message role="status" aria-live="polite"></p>
+
+      <main id="main" class="content">
+        <!-- A. Cinematic Explore Hero & Focal Spotlight -->
+        <section id="explore-hero" class="explore-welcome surface-dark" aria-labelledby="welcome-heading">
+          <div class="explore-hero__atmosphere" aria-hidden="true"></div>
+
+          <div class="explore-hero__grid">
+            <div class="welcome-card">
+              <div class="explore-hero__eyebrow-row">
+                <span class="explore-eyebrow">Explore Studio · Live AniList</span>
+              </div>
+
+              <h1 id="welcome-heading" class="welcome-card__title">
+                Discover Your Next <span class="explore-title-accent">Story.</span>
+              </h1>
+
+              <p class="welcome-card__desc">
+                Search thousands of anime records, follow what is trending this week, and dive into
+                picks tuned to your personal library.
+              </p>
+
+              <form class="explore-search" data-explore-search role="search">
+                <div class="explore-search__field">
+                  <svg class="explore-search__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                  </svg>
+                  <label class="visually-hidden" for="explore-search">Filter anime by title</label>
+                  <input
+                    class="explore-search__input"
+                    id="explore-search"
+                    type="search"
+                    placeholder="Search anime by title (e.g., Frieren, Naruto, Steins;Gate)..."
+                    maxlength="80"
+                    autocomplete="off"
+                  >
+                </div>
+                <div class="explore-search__actions">
+                  <button type="submit" class="btn btn--primary">Search</button>
+                  <button type="button" class="btn btn--ghost" data-clear-search hidden>Clear</button>
+                </div>
+              </form>
+
+              <nav class="explore-quick-jumps" aria-label="Explore sections">
+                <a class="explore-jump-pill" href="#recommended">For You</a>
+                <a class="explore-jump-pill" href="#trending">Trending</a>
+                <a class="explore-jump-pill" href="#popular">Popular</a>
+                <a class="explore-jump-pill" href="#catalog">Catalog &amp; Genres</a>
+                <a class="explore-jump-pill" href="#seasonal">Seasonal</a>
+              </nav>
+            </div>
+
+            <aside class="spotlight-banner" aria-label="Featured trending spotlight">
+              <div class="spotlight-banner__backdrop" data-spotlight-backdrop aria-hidden="true"></div>
+
+              <div class="spotlight-banner__layout">
+                <div class="spotlight-banner__poster" data-spotlight-poster aria-hidden="true">
+                  <div class="spotlight-banner__poster-placeholder">
+                    <span class="spotlight-frame-corner spotlight-frame-corner--tl"></span>
+                    <span class="spotlight-frame-corner spotlight-frame-corner--tr"></span>
+                    <span class="spotlight-frame-corner spotlight-frame-corner--bl"></span>
+                    <span class="spotlight-frame-corner spotlight-frame-corner--br"></span>
+                    <span class="spotlight-frame-rank">#01</span>
+                    <span class="spotlight-frame-caption">Trending Spotlight</span>
+                  </div>
+                </div>
+
+                <div class="spotlight-banner__main">
+                  <div class="spotlight-banner__top">
+                    <span class="demo-pill">Featured Now</span>
+                    <span class="rating-badge rating-badge--high" data-spotlight-score>
+                      <svg class="rating-badge__icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M12 3.5 14.7 9l6.1.9-4.4 4.3 1 6.1L12 17.4l-5.4 2.9 1-6.1L3.2 9.9 9.3 9z"></path>
+                      </svg>
+                      <span>--</span>
+                    </span>
+                  </div>
+
+                  <div class="spotlight-banner__copy">
+                    <p class="spotlight-banner__meta" data-spotlight-meta>Loading top trending title...</p>
+                    <h2 class="spotlight-banner__title" data-spotlight-title>Trending Anime</h2>
+                    <p class="spotlight-banner__desc" data-spotlight-desc>
+                      Fetching the latest #1 trending anime from AniList.
+                    </p>
+                  </div>
+
+                  <div class="spotlight-banner__actions">
+                    <button type="button" class="btn btn--primary btn--sm" data-spotlight-preview disabled>
+                      Preview Details
+                    </button>
+                    <a class="btn btn--secondary btn--sm" href="#trending">Jump to Trending</a>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- B. Personalized Recommendations (Open Editorial Band) -->
+        <section id="recommended" class="explore-section rec-section surface-light" aria-labelledby="recommended-heading">
+          <div class="rec-panel">
+            <div class="explore-section__header">
+              <div class="explore-section__title-group">
+                <div class="rec-header-badges">
+                  <span class="explore-eyebrow explore-eyebrow--sakura" data-recommended-mode>For You</span>
+                  <span class="demo-pill" data-recommended-genres hidden></span>
+                </div>
+                <h2 id="recommended-heading" class="explore-section__title">Recommended For You</h2>
+                <p class="explore-section__subtitle" data-recommended-status aria-live="polite">
+                  Loading recommendations...
+                </p>
+              </div>
+
+              <div class="rec-controls" data-recommended-pagination hidden>
+                <span class="rec-controls__page tnum" data-recommended-page-label>Page 1 of 1</span>
+                <div class="rec-controls__buttons">
+                  <button type="button" class="btn btn--secondary btn--sm" data-recommended-prev disabled>
+                    Previous
+                  </button>
+                  <button type="button" class="btn btn--secondary btn--sm" data-recommended-next disabled>
+                    Next
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div data-recommended-grid></div>
+          </div>
+        </section>
+
+        <!-- C. Trending Anime Rail -->
+        <section id="trending" class="explore-section explore-rail-section explore-rail-section--trending surface-dark" aria-labelledby="trending-heading">
+          <div class="explore-section__header">
+            <div class="explore-section__title-group">
+              <span class="explore-eyebrow explore-eyebrow--gold">Momentum</span>
+              <h2 id="trending-heading" class="explore-section__title">Trending Anime</h2>
+              <p class="explore-section__subtitle">
+                Currently trending series with live ratings, genres, and airing status.
+              </p>
+            </div>
+            <button type="button" class="btn btn--secondary btn--sm" data-view-all-trending>
+              View All Trending
+            </button>
+          </div>
+
+          <div class="explore-rail-host" data-trending-grid></div>
+        </section>
+
+        <!-- D. Popular Anime Rail -->
+        <section id="popular" class="explore-section explore-rail-section explore-rail-section--popular surface-light" aria-labelledby="popular-heading">
+          <div class="explore-section__header">
+            <div class="explore-section__title-group">
+              <span class="explore-eyebrow explore-eyebrow--violet">All-Time Favorites</span>
+              <h2 id="popular-heading" class="explore-section__title">Popular Anime</h2>
+              <p class="explore-section__subtitle">
+                Community classics and top-followed series across every genre.
+              </p>
+            </div>
+            <span class="demo-pill demo-pill--cyan">Top Popularity</span>
+          </div>
+
+          <div class="explore-rail-host" data-popular-grid></div>
+        </section>
+
+        <!-- E. Search, Genre Explorer & Catalog -->
+        <section id="catalog" class="explore-section explore-catalog-section surface-light" aria-labelledby="catalog-heading">
+          <div class="explore-section__header">
+            <div class="explore-section__title-group">
+              <span class="explore-eyebrow">Full Directory</span>
+              <h2 id="catalog-heading" class="explore-section__title">Genre Explorer &amp; Catalog</h2>
+              <p class="explore-section__subtitle">
+                Search and filter anime titles by genre and sort order.
+              </p>
+            </div>
+            <span class="demo-pill">AniList GraphQL</span>
+          </div>
+
+          <div class="filter-panel">
+            <div class="genre-list" data-genre-chips role="group" aria-label="Filter by genre"></div>
+
+            <div class="filter-panel__controls">
+              <p class="filter-panel__status" data-catalog-status aria-live="polite">
+                Loading anime catalog...
+              </p>
+
+              <div class="filter-panel__actions">
+                <label class="sort-control" for="catalog-sort">
+                  <span>Sort</span>
+                  <select id="catalog-sort" class="sort-select" data-sort-select>
+                    <option value="popular-desc" selected>Most Popular</option>
+                    <option value="rating-desc">Highest Rated</option>
+                    <option value="trending-desc">Trending</option>
+                    <option value="alpha-asc">Title (A–Z)</option>
+                    <option value="alpha-desc">Title (Z–A)</option>
+                  </select>
+                </label>
+
+                <button type="button" class="btn btn--ghost btn--sm" data-reset-filters>
+                  Reset
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div data-catalog-grid></div>
+        </section>
+
+        <!-- F. Seasonal Anime -->
+        <section id="seasonal" class="explore-section explore-seasonal-section surface-dark" aria-labelledby="seasonal-heading">
+          <div class="seasonal-panel">
+            <div class="explore-section__header">
+              <div class="explore-section__title-group">
+                <span class="explore-eyebrow explore-eyebrow--mint">Seasonal Lineup</span>
+                <h2 id="seasonal-heading" class="explore-section__title">Seasonal Anime Showcase</h2>
+                <p class="explore-section__subtitle" data-seasonal-status>
+                  Loading seasonal lineup...
+                </p>
+              </div>
+
+              <div class="season-controls">
+                <label class="visually-hidden" for="season-select">Season</label>
+                <select id="season-select" class="season-select" data-season-select>
+                  <option value="Spring" selected>Spring</option>
+                  <option value="Winter">Winter</option>
+                  <option value="Fall">Fall</option>
+                  <option value="Summer">Summer</option>
+                </select>
+
+                <label class="visually-hidden" for="year-select">Year</label>
+                <select id="year-select" class="season-select" data-year-select>
+                  <option value="2026" selected>2026</option>
+                  <option value="2025">2025</option>
+                  <option value="2024">2024</option>
+                  <option value="2023">2023</option>
+                </select>
+              </div>
+            </div>
+
+            <div data-seasonal-grid></div>
+          </div>
+        </section>
+
+        <!-- G. Quick Access Studio Shortcuts -->
+        <section id="quick-access" class="explore-section explore-quick-access surface-light" aria-labelledby="quick-access-heading">
+          <div class="explore-section__header">
+            <div class="explore-section__title-group">
+              <span class="explore-eyebrow">ANIMATRIX Studio</span>
+              <h2 id="quick-access-heading" class="explore-section__title">Quick Access</h2>
+              <p class="explore-section__subtitle">
+                Jump directly into your ANIMATRIX discovery and curation tools.
+              </p>
+            </div>
+          </div>
+
+          <div class="quick-access-grid">
+            <a class="shortcut-card shortcut-card--mint" href="library.html">
+              <div class="shortcut-card__head">
+                <span class="shortcut-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 4h8a2 2 0 0 1 2 2v14l-6-3-6 3V6a2 2 0 0 1 2-2z"></path>
+                  </svg>
+                </span>
+                <span class="genre-badge">Personal Collection</span>
+              </div>
+              <span class="shortcut-card__title">My Library</span>
+              <span class="shortcut-card__desc">Personal watchlists, scores, and episode progress.</span>
+              <span class="shortcut-card__cue" aria-hidden="true">Open Library &rarr;</span>
+            </a>
+
+            <a class="shortcut-card" href="identify.html">
+              <div class="shortcut-card__head">
+                <span class="shortcut-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 4H5v3"></path>
+                    <path d="M16 4h3v3"></path>
+                    <path d="M8 20H5v-3"></path>
+                    <path d="M16 20h3v-3"></path>
+                    <circle cx="12" cy="12" r="2.25"></circle>
+                  </svg>
+                </span>
+                <span class="genre-badge genre-badge--cyan">trace.moe · Ready</span>
+              </div>
+              <span class="shortcut-card__title">Identify a Scene</span>
+              <span class="shortcut-card__desc">Upload an anime screenshot to find episode &amp; timestamp.</span>
+              <span class="shortcut-card__cue" aria-hidden="true">Open Identify &rarr;</span>
+            </a>
+
+            <a class="shortcut-card shortcut-card--violet" href="characters.html">
+              <div class="shortcut-card__head">
+                <span class="shortcut-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="3"></circle>
+                    <path d="M6 19c1.2-2.6 3.2-4 6-4s4.8 1.4 6 4"></path>
+                  </svg>
+                </span>
+                <span class="genre-badge genre-badge--violet">AniList · Ready</span>
+              </div>
+              <span class="shortcut-card__title">Character Database</span>
+              <span class="shortcut-card__desc">Browse character profiles, roles, and voice talent.</span>
+              <span class="shortcut-card__cue" aria-hidden="true">Open Characters &rarr;</span>
+            </a>
+
+            <a class="shortcut-card shortcut-card--sakura" href="animai.html">
+              <div class="shortcut-card__head">
+                <span class="shortcut-card__icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3.5 13.6 9H19l-4.4 3.2 1.7 5.3L12 14.8 7.7 17.5 9.4 12.2 5 9h5.4z"></path>
+                  </svg>
+                </span>
+                <span class="genre-badge genre-badge--sakura">Gemini · AI Guide</span>
+              </div>
+              <span class="shortcut-card__title">ANIMAI</span>
+              <span class="shortcut-card__desc">Conversational AI guide for anime discovery &amp; lore.</span>
+              <span class="shortcut-card__cue" aria-hidden="true">Chat with ANIMAI &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/shell.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/library_ui.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

@@ -1,0 +1,238 @@
+/*
+  ANIMATRIX 2.0 — Neo Pop Design Tokens (Hybrid Light + Dark)
+  Stage 2: Brand palette, hybrid surface tokens, typography, borders, shadows, and compatibility aliases.
+
+  Syne and Manrope are loaded from Google Fonts in every HTML document.
+*/
+
+:root {
+  /* ========================================================================
+     1. Neo Pop Brand Palette (Fixed Foundation)
+     ======================================================================== */
+  --pop-coral: #ff5b55;
+  --pop-coral-ink: #c72e28; /* WCAG AA text/link variant on Warm Cream */
+  --pop-blue: #3568ff;
+  --pop-blue-ink: #2451d8; /* WCAG AA text/link variant on Warm Cream */
+  --pop-blue-bright: #7aa0ff; /* WCAG AAA text/link variant on Deep Ink */
+  --pop-yellow: #ffd447;
+  --pop-lime: #b8ed65;
+
+  --pop-cream: #f6f0e5;
+  --pop-cream-raised: #fffaf0;
+  --pop-cream-tint: #ebe2d2;
+
+  --pop-ink: #171923;
+  --pop-ink-elevated: #222536;
+  --pop-ink-subtle: #2b2f45;
+  --pop-ink-muted: #b4bbd0; /* WCAG AA muted text on Deep Ink */
+  --pop-ink-muted-light: #52586d; /* WCAG AA muted text on Warm Cream */
+  --pop-white: #ffffff;
+
+  /* Brand graphic wash */
+  --gradient-brand: linear-gradient(
+    120deg,
+    #ff5b55 0%,
+    #ffd447 52%,
+    #3568ff 100%
+  );
+
+  /* ========================================================================
+     2. Hybrid Surface Semantic Tokens
+     Default (:root) preserves dark canvas compatibility for page stylesheets
+     pending migration in Stages 3–7; .surface-light switches any container
+     or page into crisp Warm Cream Neo Pop mode.
+     ======================================================================== */
+  --surface-canvas: var(--pop-ink);
+  --surface-card: var(--pop-ink-elevated);
+  --surface-subtle: var(--pop-ink-subtle);
+
+  --ink-primary: var(--pop-white);
+  --ink-muted: var(--pop-ink-muted);
+  --ink-coral: var(--pop-coral);
+  --ink-blue: var(--pop-blue-bright);
+
+  --border-ink: rgba(246, 240, 229, 0.24);
+  --border-strong: rgba(246, 240, 229, 0.42);
+  --border-subtle: rgba(246, 240, 229, 0.12);
+
+  /* ========================================================================
+     3. Typography
+     ======================================================================== */
+  --font-display: "Syne", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+
+  --text-xs: 0.75rem; /* 12px */
+  --text-label: 0.75rem;
+  --text-sm: 0.875rem; /* 14px */
+  --text-md: 1rem; /* 16px */
+  --text-lg: 1.25rem; /* 20px */
+  --text-xl: clamp(1.375rem, 2.2vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 3vw, 2.5rem);
+  --text-3xl: clamp(2.25rem, 4.4vw, 3.5rem);
+
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-bold: 700;
+
+  --leading-body: 1.55;
+  --leading-display: 1.12;
+  --tracking-display: -0.025em;
+  --tracking-label: 0.06em;
+
+  /* ========================================================================
+     4. Spacing (4px scale), Borders & Radii
+     ======================================================================== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --border-thin: 1px;
+  --border-graphic: 2px;
+  --border-bold: 2.5px;
+
+  --radius-control: 10px;
+  --radius-panel: 16px;
+  --radius-card: 16px;
+  --radius-poster: 18px;
+  --radius-pill: 999px;
+
+  /* ========================================================================
+     5. Graphic Neo Pop Shadows, Cinema Elevation & Focus Rings
+     ======================================================================== */
+  --shadow-pop-sm: 3px 3px 0 rgba(23, 25, 35, 0.72);
+  --shadow-pop-md: 5px 5px 0 rgba(23, 25, 35, 0.82);
+  --shadow-pop-lg: 8px 8px 0 rgba(23, 25, 35, 0.88);
+  --shadow-pop-coral: 4px 4px 0 var(--pop-coral);
+  --shadow-pop-blue: 4px 4px 0 var(--pop-blue);
+  --shadow-pop-yellow: 4px 4px 0 var(--pop-yellow);
+  --shadow-cinema: 0 20px 50px rgba(8, 9, 16, 0.56);
+
+  --focus-ring-surface: 0 0 0 2px var(--pop-ink), 0 0 0 4px var(--pop-yellow);
+
+  /* ========================================================================
+     6. Motion
+     ======================================================================== */
+  --duration-fast: 160ms;
+  --duration-base: 200ms;
+  --duration-spring: 220ms;
+  --duration-slow: 280ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ========================================================================
+     7. Layout & Layer Scale
+     ======================================================================== */
+  --page-gutter: var(--space-4);
+  --sidebar-width: 240px;
+  --sidebar-width-collapsed: 72px;
+  --content-max-width: 1480px;
+
+  --z-topbar: 10;
+  --z-backdrop: 20;
+  --z-sidebar: 30;
+  --z-modal: 60;
+  --z-toast: 70;
+  --z-skip: 80;
+
+  /* ========================================================================
+     8. Legacy Night Frame Compatibility Aliases (Preserved for Stages 3–7)
+     ======================================================================== */
+  --bg-0: #10121b;
+  --bg-1: var(--pop-ink);
+  --bg-2: var(--pop-ink-elevated);
+  --ink: var(--pop-white);
+  --muted: var(--pop-ink-muted);
+  --line: rgba(246, 240, 229, 0.14);
+
+  --sakura: var(--pop-coral);
+  --violet: #7c5cff;
+  --cyan: #5ce1ff;
+  --gold: var(--pop-yellow);
+  --mint: var(--pop-lime);
+
+  --surface-panel: rgba(23, 25, 35, 0.92);
+  --surface-glass: rgba(23, 25, 35, 0.8);
+  --surface-elevated: rgba(34, 37, 54, 0.96);
+
+  --line-subtle: rgba(246, 240, 229, 0.1);
+  --line-bright: rgba(246, 240, 229, 0.24);
+  --highlight-bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  --tint-sakura: rgba(255, 91, 85, 0.14);
+  --tint-violet: rgba(53, 104, 255, 0.16);
+  --tint-cyan: rgba(92, 225, 255, 0.14);
+  --tint-gold: rgba(255, 212, 71, 0.16);
+  --tint-mint: rgba(184, 237, 101, 0.14);
+
+  --scrim-poster: linear-gradient(
+    to top,
+    rgba(16, 18, 27, 0.94) 0%,
+    rgba(16, 18, 27, 0.45) 45%,
+    transparent 100%
+  );
+  --blur-nav: 12px;
+  --blur-overlay: 10px;
+
+  --shadow-soft: 0 8px 24px rgba(10, 12, 22, 0.34);
+  --shadow-lift: 0 16px 38px rgba(10, 12, 22, 0.46);
+  --shadow-ambient: var(--shadow-cinema);
+  --focus-ring: var(--focus-ring-surface);
+}
+
+/* Light editorial surface context (Warm Cream + Deep Ink) */
+.surface-light {
+  --surface-canvas: var(--pop-cream);
+  --surface-card: var(--pop-cream-raised);
+  --surface-subtle: var(--pop-cream-tint);
+
+  --ink-primary: var(--pop-ink);
+  --ink-muted: var(--pop-ink-muted-light);
+  --ink-coral: var(--pop-coral-ink);
+  --ink-blue: var(--pop-blue-ink);
+
+  --border-ink: var(--pop-ink);
+  --border-strong: var(--pop-ink);
+  --border-subtle: rgba(23, 25, 35, 0.18);
+
+  --shadow-pop-sm: 3px 3px 0 var(--pop-ink);
+  --shadow-pop-md: 5px 5px 0 var(--pop-ink);
+  --shadow-pop-lg: 8px 8px 0 var(--pop-ink);
+
+  --focus-ring-surface: 0 0 0 2px var(--pop-cream), 0 0 0 4px var(--pop-blue);
+  --focus-ring: var(--focus-ring-surface);
+}
+
+/* Dark cinematic surface context (Deep Ink + Cream/Coral/Yellow accents) */
+.surface-dark {
+  --surface-canvas: var(--pop-ink);
+  --surface-card: var(--pop-ink-elevated);
+  --surface-subtle: var(--pop-ink-subtle);
+
+  --ink-primary: var(--pop-white);
+  --ink-muted: var(--pop-ink-muted);
+  --ink-coral: var(--pop-coral);
+  --ink-blue: var(--pop-blue-bright);
+
+  --border-ink: rgba(246, 240, 229, 0.24);
+  --border-strong: rgba(246, 240, 229, 0.42);
+  --border-subtle: rgba(246, 240, 229, 0.12);
+
+  --shadow-pop-sm: 3px 3px 0 rgba(8, 9, 16, 0.72);
+  --shadow-pop-md: 5px 5px 0 rgba(8, 9, 16, 0.82);
+  --shadow-pop-lg: 8px 8px 0 rgba(8, 9, 16, 0.88);
+
+  --focus-ring-surface: 0 0 0 2px var(--pop-ink), 0 0 0 4px var(--pop-yellow);
+  --focus-ring: var(--focus-ring-surface);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --page-gutter: var(--space-6);
+  }
+}
